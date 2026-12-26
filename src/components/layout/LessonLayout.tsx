@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { modules, allLessons } from '@/data/lessons';
 import { useLesson } from '@/hooks/useLesson';
 import { useProgress } from '@/hooks/useProgress';
@@ -23,6 +23,8 @@ export function LessonLayout({
   const [isPlaying, setIsPlaying] = useState(true);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [mobileTab, setMobileTab] = useState<'diagram' | 'content'>('diagram');
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const {
     currentLesson,
@@ -43,6 +45,19 @@ export function LessonLayout({
     completedLessonsCount,
     totalLessonsCount,
   } = useProgress(allLessons);
+
+  // Brief crisp feedback pulse when switching lessons
+  const triggerTransition = () => {
+    setIsTransitioning(true);
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    transitionTimerRef.current = setTimeout(() => setIsTransitioning(false), 260);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    };
+  }, []);
 
   // Keyboard navigation
   useKeyboard({
@@ -76,14 +91,24 @@ export function LessonLayout({
       ? `${nextLesson.title} →`
       : 'Finish Course';
 
+  const handleLessonSelect = (slug: string, stepIdx: number = 0) => {
+    if (slug !== currentLesson.slug) {
+      triggerTransition();
+    }
+    goToLesson(slug, stepIdx);
+  };
+
   const handleNextWithProgress = () => {
     markStepComplete(currentLesson.slug, currentStepIndex);
+    if (isLastStep && nextLesson) {
+      triggerTransition();
+    }
     nextStep();
   };
 
   const handleFinishCourse = () => {
     markStepComplete(currentLesson.slug, currentStepIndex);
-    goToLesson(allLessons[0].slug, 0);
+    handleLessonSelect(allLessons[0].slug, 0);
     setToastMessage(`🎉 Congratulations! You completed all ${totalLessonsCount} lessons of the Java Handbook!`);
   };
 
@@ -91,7 +116,7 @@ export function LessonLayout({
     progress.completedSteps[currentLesson.slug] || [];
 
   return (
-    <div className="h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col bg-cream-100 dark:bg-charcoal-950 text-charcoal-900 dark:text-cream-100 selection:bg-emerald-500/20 pb-[env(safe-area-inset-bottom)]">
+    <div className="h-[100dvh] max-h-[100dvh] w-full overflow-hidden flex flex-col bg-cream-100 dark:bg-charcoal-950 text-charcoal-900 dark:text-cream-100 selection:bg-brand-500/20 pb-[env(safe-area-inset-bottom)]">
       {/* Top Navigation Bar */}
       <Header
         onSearchOpen={() => setSearchOpen(true)}
@@ -100,6 +125,16 @@ export function LessonLayout({
         onShowToast={(msg) => setToastMessage(msg)}
       />
 
+      {/* Crisp top loading/transition bar on lesson change */}
+      <div
+        aria-hidden="true"
+        className={`h-[2px] w-full flex-shrink-0 overflow-hidden bg-transparent relative z-[44] -mb-[2px] pointer-events-none transition-opacity duration-150 ${
+          isTransitioning ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        <div className="h-full w-1/3 bg-gradient-to-r from-transparent via-brand-500 to-transparent animate-shimmer" />
+      </div>
+
       {/* Main Studio Layout */}
       <div className="flex-1 min-h-0 flex overflow-hidden">
         {/* Column 1: Left Curriculum Sidebar (Fixed / Slide-over on mobile) */}
@@ -107,7 +142,7 @@ export function LessonLayout({
           modules={modules}
           currentLessonSlug={currentLesson.slug}
           onLessonSelect={(slug) => {
-            goToLesson(slug, 0);
+            handleLessonSelect(slug, 0);
             setSidebarOpen(false);
           }}
           isOpen={sidebarOpen}
@@ -123,11 +158,11 @@ export function LessonLayout({
         {/* Content Area offset by sidebar on desktop */}
         <main className="flex-1 min-w-0 lg:pl-72 flex flex-col h-full min-h-0 overflow-hidden relative">
           {/* Mobile & Tablet Segmented View Switcher (Visible only below xl) */}
-          <div className="flex xl:hidden items-center justify-between px-3 py-2 bg-cream-200/90 dark:bg-charcoal-900 border-b border-cream-300 dark:border-charcoal-800 flex-shrink-0 z-20">
+          <div className="flex xl:hidden items-center justify-between px-3 py-2 bg-cream-50/90 dark:bg-charcoal-900 border-b border-cream-300 dark:border-charcoal-700 flex-shrink-0 z-20">
             <div
               role="tablist"
               aria-label="Workspace view panes"
-              className="flex items-center gap-1 p-0.5 rounded-xl bg-cream-300/60 dark:bg-charcoal-800 text-xs font-mono"
+              className="flex items-center gap-1 p-0.5 rounded-xl bg-cream-200 dark:bg-charcoal-800 border border-cream-300/70 dark:border-charcoal-700 text-xs font-sans font-medium"
             >
               <button
                 onClick={() => setMobileTab('diagram')}
@@ -135,10 +170,10 @@ export function LessonLayout({
                 id="tab-diagram"
                 aria-selected={mobileTab === 'diagram'}
                 aria-controls="diagram-pane"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all active:scale-95 ${
                   mobileTab === 'diagram'
-                    ? 'bg-emerald-600 text-white font-bold shadow-xs'
-                    : 'text-charcoal-700 dark:text-cream-300 hover:text-emerald-600'
+                    ? 'bg-brand-700 dark:bg-brand-600 text-white font-semibold shadow-xs'
+                    : 'text-charcoal-600 dark:text-cream-400 hover:text-charcoal-900 dark:hover:text-cream-100'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -150,10 +185,10 @@ export function LessonLayout({
                 id="tab-notes"
                 aria-selected={mobileTab === 'content'}
                 aria-controls="notes-pane"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all active:scale-95 ${
                   mobileTab === 'content'
-                    ? 'bg-emerald-600 text-white font-bold shadow-xs'
-                    : 'text-charcoal-700 dark:text-cream-300 hover:text-emerald-600'
+                    ? 'bg-brand-700 dark:bg-brand-600 text-white font-semibold shadow-xs'
+                    : 'text-charcoal-600 dark:text-cream-400 hover:text-charcoal-900 dark:hover:text-cream-100'
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -161,7 +196,7 @@ export function LessonLayout({
               </button>
             </div>
 
-            <div className="text-[11px] font-mono text-charcoal-600 dark:text-cream-400 font-semibold">
+            <div className="text-[11px] font-mono text-charcoal-500 dark:text-cream-400 font-semibold">
               Step {currentStepIndex + 1}/{currentLesson.steps.length}
             </div>
           </div>
@@ -201,7 +236,7 @@ export function LessonLayout({
               aria-labelledby="tab-notes"
               className={`${
                 mobileTab === 'content' ? 'flex' : 'hidden'
-              } xl:flex w-full xl:w-[420px] 2xl:w-[460px] xl:flex-shrink-0 h-full min-h-0 flex-col overflow-hidden border-t xl:border-t-0 border-l border-cream-300 dark:border-charcoal-700 bg-cream-50/70 dark:bg-charcoal-900/60`}
+              } xl:flex w-full xl:w-[430px] 2xl:w-[470px] xl:flex-shrink-0 h-full min-h-0 flex-col overflow-hidden border-t xl:border-t-0 xl:border-l border-cream-300 dark:border-charcoal-700 bg-cream-50 dark:bg-charcoal-900`}
             >
               <StepContent
                 step={currentStep}
@@ -225,7 +260,7 @@ export function LessonLayout({
               onClick={() =>
                 setMobileTab((prev) => (prev === 'diagram' ? 'content' : 'diagram'))
               }
-              className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs font-bold shadow-lg shadow-emerald-900/20 active:scale-95 transition-all border border-emerald-500/40"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-700 hover:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-500 text-white font-sans text-xs font-semibold shadow-elevated active:scale-95 transition-all ring-1 ring-white/20"
               data-testid="mobile-toggle-tab"
               aria-label={mobileTab === 'diagram' ? 'Switch to Notes' : 'Switch to Diagram'}
             >
@@ -250,7 +285,7 @@ export function LessonLayout({
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         lessons={allLessons}
-        onNavigate={(slug, stepIdx) => goToLesson(slug, stepIdx)}
+        onNavigate={(slug, stepIdx) => handleLessonSelect(slug, stepIdx)}
       />
 
       {/* Toast Notification */}

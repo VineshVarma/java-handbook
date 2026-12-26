@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { Info, X } from 'lucide-react';
+import { CheckCircle2, X } from 'lucide-react';
 import { useEffect } from 'react';
 
 interface ToastProps {
@@ -15,7 +15,7 @@ export function Toast({ message, isVisible, onClose }: ToastProps) {
     if (isVisible) {
       const timer = setTimeout(() => {
         onClose();
-      }, 3000);
+      }, 3500);
       return () => clearTimeout(timer);
     }
   }, [isVisible, onClose]);
@@ -24,16 +24,19 @@ export function Toast({ message, isVisible, onClose }: ToastProps) {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
+          role="status"
+          aria-live="polite"
+          initial={{ opacity: 0, y: 16, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.95 }}
-          className="fixed bottom-8 right-8 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-charcoal-900 text-cream-100 dark:bg-cream-100 dark:text-charcoal-900 shadow-2xl border border-charcoal-700 dark:border-cream-300 text-xs font-medium max-w-sm"
+          exit={{ opacity: 0, y: 12, scale: 0.96 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-charcoal-900 text-cream-50 dark:bg-cream-50 dark:text-charcoal-900 shadow-elevated border border-charcoal-700 dark:border-cream-300 text-[13px] font-medium max-w-sm"
         >
-          <Info className="w-4 h-4 text-emerald-400 dark:text-emerald-600 flex-shrink-0" />
-          <span>{message}</span>
+          <CheckCircle2 className="w-4 h-4 text-brand-400 dark:text-brand-600 flex-shrink-0" />
+          <span className="leading-snug">{message}</span>
           <button
             onClick={onClose}
-            className="ml-2 hover:opacity-75 transition-opacity"
+            className="ml-1 p-1 rounded-md hover:bg-white/10 dark:hover:bg-black/10 transition-colors flex-shrink-0"
             aria-label="Close notification"
           >
             <X className="w-3.5 h-3.5" />

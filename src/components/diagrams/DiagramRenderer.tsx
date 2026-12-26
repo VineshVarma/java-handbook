@@ -2030,39 +2030,39 @@ function StageContainer({
   }
 
   return (
-    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-[#161513] text-cream-100 select-none">
+    <div className="relative w-full h-full flex flex-col justify-between overflow-hidden bg-stage-bg text-slate-100 select-none">
       {/* Top Telemetry Metrics Row: responsive auto-columns on mobile, 4-col on desktop */}
-      <div className="px-3 pt-2 pb-0.5 flex items-center justify-between text-[10px] font-mono text-cream-400/60 uppercase tracking-wider z-20 flex-shrink-0">
+      <div className="px-3.5 pt-2.5 pb-0.5 flex items-center justify-between text-[10px] font-mono text-slate-400 uppercase tracking-wider z-20 flex-shrink-0">
         <span className="flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse" />
           HUD Telemetry
         </span>
-        <span className="text-[9px] text-cream-400/50 normal-case font-mono">
-          (Illustrative Simulation)
+        <span className="text-[9.5px] text-slate-500 normal-case font-sans">
+          Illustrative Simulation
         </span>
       </div>
-      <div className="grid grid-flow-col auto-cols-[minmax(115px,1fr)] sm:grid-flow-row sm:grid-cols-4 gap-2 px-3 pt-1 pb-1 z-20 flex-shrink-0 overflow-x-auto scrollbar-none">
+      <div className="grid grid-flow-col auto-cols-[minmax(115px,1fr)] sm:grid-flow-row sm:grid-cols-4 gap-2 px-3.5 pt-1 pb-1.5 z-20 flex-shrink-0 overflow-x-auto scrollbar-none">
         {effectiveTelemetry.map((t, idx) => (
           <div
             key={idx}
-            className={`rounded-xl px-2.5 py-1.5 bg-[#22201D] border flex flex-col justify-center transition-all ${
+            className={`rounded-xl px-3 py-2 bg-stage-card border flex flex-col justify-center transition-all ${
               simulationScenario !== 'normal'
-                ? 'border-amber-500/50 shadow-[0_0_12px_rgba(217,130,43,0.15)]'
-                : 'border-[#33302B]'
+                ? 'border-amber-500/50 shadow-[0_0_16px_rgba(217,119,6,0.16)]'
+                : 'border-stage-border'
             }`}
           >
-            <span className="text-[9px] font-mono font-semibold tracking-wider text-cream-400/60 uppercase truncate">
+            <span className="text-[9.5px] font-mono font-semibold tracking-wider text-slate-400 uppercase truncate">
               {t.label}
             </span>
             <span
-              className={`text-xs sm:text-sm font-mono font-bold truncate mt-0.5 ${
+              className={`text-xs sm:text-[13px] font-mono font-bold truncate mt-0.5 ${
                 simulationScenario === 'hot-calls'
-                  ? 'text-amber-400'
+                  ? 'text-amber-300'
                   : simulationScenario === 'recursion'
-                  ? 'text-rose-400'
+                  ? 'text-rose-300'
                   : simulationScenario === 'thread-pin'
-                  ? 'text-purple-400'
-                  : 'text-cream-100'
+                  ? 'text-purple-300'
+                  : 'text-slate-100'
               }`}
             >
               {t.value}
@@ -2149,8 +2149,8 @@ function StageContainer({
       </div>
 
       {/* Bottom Status Legend */}
-      <div className="flex items-center justify-between px-4 pb-2 pt-1 z-20 text-[10px] font-mono text-cream-400/70 border-t border-[#33302B]/60 flex-shrink-0">
-        <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between px-4 pb-2.5 pt-2 z-20 text-[10.5px] font-mono text-slate-400 border-t border-stage-border/80 flex-shrink-0">
+        <div className="flex items-center gap-3 flex-wrap">
           {legend && legend.length > 0 ? (
             legend.map((item, idx) => (
               <span key={idx} className="flex items-center gap-1.5">
@@ -2163,14 +2163,14 @@ function StageContainer({
             ))
           ) : (
             <>
-              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500" /> request</span>
-              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-amber-500" /> heavy</span>
-              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-sky-500" /> memory</span>
-              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-rose-500" /> exception</span>
+              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-brand-400" /> request</span>
+              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-amber-400" /> heavy</span>
+              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-sky-400" /> memory</span>
+              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-rose-400" /> exception</span>
             </>
           )}
         </div>
-        <span className="hidden sm:inline font-mono text-[9px] text-cream-400/40">
+        <span className="hidden sm:inline font-mono text-[9.5px] text-slate-500 tracking-wide">
           {viewMode === '2d' ? '2D ARCHITECTURAL FLAT ENGINE' : '3D ISOMETRIC ENGINE'}
         </span>
       </div>
