@@ -543,7 +543,17 @@ function ZgcVsG1Stage({
         { label: 'Load Barrier', color: '#26A69A' },
       ]}
     >
-      <IsoPedestal cx={450} cy={270} w={660} d={240} h={20} fillTop="#22201D" fillSide="#161513" label="G1 Region Evacuation vs ZGC Colored Pointers" is2D={viewMode === '2d'} />
+      <IsoPedestal
+        cx={450}
+        cy={viewMode === '2d' ? 250 : 210}
+        w={660}
+        d={viewMode === '2d' ? 320 : 200}
+        h={20}
+        fillTop="#131A26"
+        fillSide="#0B0F17"
+        label="G1 Region Evacuation vs ZGC Colored Pointers"
+        is2D={viewMode === '2d'}
+      />
       <IsoBlock
         cx={180}
         cy={180}
