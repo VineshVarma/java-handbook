@@ -237,7 +237,7 @@ test.describe('Tier 2: Boundary & Corner Cases (B1 - B7)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await expect(searchInput).toBeVisible();
     await expect(searchInput).toBeFocused();
 
@@ -443,13 +443,13 @@ test.describe('Tier 2: Boundary & Corner Cases (B1 - B7)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     // Regex metacharacters
     await searchInput.fill('.*+?^${}()|[]\\');
 
     // Should not crash, displays empty state
     await expect(
-      page.getByText(/No matching lessons or concepts found/i)
+      page.getByText(/No results found for/i)
     ).toBeVisible();
   });
 
@@ -459,7 +459,7 @@ test.describe('Tier 2: Boundary & Corner Cases (B1 - B7)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
 
     // Whitespace only trims to empty and renders the top 6 suggestions
     await searchInput.fill('   ');
@@ -479,12 +479,12 @@ test.describe('Tier 2: Boundary & Corner Cases (B1 - B7)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     const longQuery = 'a'.repeat(250);
     await searchInput.fill(longQuery);
 
     await expect(
-      page.getByText(/No matching lessons or concepts found/i)
+      page.getByText(/No results found for/i)
     ).toBeVisible();
   });
 
@@ -494,7 +494,7 @@ test.describe('Tier 2: Boundary & Corner Cases (B1 - B7)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await searchInput.fill('ConcurrentHashMap');
     await searchInput.fill('');
 
@@ -520,7 +520,7 @@ test.describe('Tier 2: Boundary & Corner Cases (B1 - B7)', () => {
 
     // Top item should be highlighted/selected
     const firstItem = items.first();
-    await expect(firstItem).toHaveClass(/bg-cream-200/);
+    await expect(firstItem).toHaveClass(/bg-brand-50/);
   });
 
   // --------------------------------------------------------------------------

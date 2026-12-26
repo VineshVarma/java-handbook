@@ -5,7 +5,7 @@ import { Lesson } from '@/lib/types';
 import { DiagramCanvas } from '@/components/lesson/DiagramCanvas';
 import { StepProgress } from '@/components/layout/StepProgress';
 import { Badge } from '@/components/ui/Badge';
-import { Clock, BarChart2, Layers, ChevronRight } from 'lucide-react';
+import { Clock, BarChart2, Layers } from 'lucide-react';
 
 interface LessonViewProps {
   lesson: Lesson;
@@ -34,7 +34,7 @@ export function LessonView({
       <div className="flex-shrink-0 px-4 sm:px-6 py-3 border-b border-cream-300/90 dark:border-charcoal-700/90 bg-cream-50/70 dark:bg-charcoal-900/50">
         <div className="flex items-center gap-1.5 min-w-0 text-[11px] font-sans font-medium text-charcoal-400 dark:text-cream-500 mb-1">
           <span className="truncate">{lesson.moduleTitle}</span>
-          <ChevronRight className="w-3 h-3 flex-shrink-0 opacity-60" />
+          <span aria-hidden="true" className="opacity-50">/</span>
           <span className="font-semibold text-brand-700 dark:text-brand-400 truncate">
             {lesson.title}
           </span>

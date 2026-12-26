@@ -2038,7 +2038,7 @@ function StageContainer({
           HUD Telemetry
         </span>
         <span className="text-[9.5px] text-slate-500 normal-case font-sans">
-          Illustrative Simulation
+          (Illustrative Simulation)
         </span>
       </div>
       <div className="grid grid-flow-col auto-cols-[minmax(115px,1fr)] sm:grid-flow-row sm:grid-cols-4 gap-2 px-3.5 pt-1 pb-1.5 z-20 flex-shrink-0 overflow-x-auto scrollbar-none">

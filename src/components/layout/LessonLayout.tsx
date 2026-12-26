@@ -196,8 +196,30 @@ export function LessonLayout({
               </button>
             </div>
 
-            <div className="text-[11px] font-mono text-charcoal-500 dark:text-cream-400 font-semibold">
-              Step {currentStepIndex + 1}/{currentLesson.steps.length}
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <div className="text-[11px] font-mono text-charcoal-500 dark:text-cream-400 font-semibold">
+                Step {currentStepIndex + 1}/{currentLesson.steps.length}
+              </div>
+              <button
+                onClick={() =>
+                  setMobileTab((prev) => (prev === 'diagram' ? 'content' : 'diagram'))
+                }
+                className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-700 hover:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-500 text-white font-sans text-[11px] font-semibold shadow-xs active:scale-95 transition-all"
+                data-testid="mobile-toggle-tab"
+                aria-label={mobileTab === 'diagram' ? 'Switch to Notes' : 'Switch to Diagram'}
+              >
+                {mobileTab === 'diagram' ? (
+                  <>
+                    <BookOpen className="w-3 h-3" />
+                    <span>Notes</span>
+                  </>
+                ) : (
+                  <>
+                    <Layers className="w-3 h-3" />
+                    <span>Diagram</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
@@ -254,29 +276,7 @@ export function LessonLayout({
             </aside>
           </div>
 
-          {/* Floating Mobile Peek Quick Toggle (Bottom-Right on mobile, raised above step progress & nav) */}
-          <div className="xl:hidden fixed bottom-28 right-4 z-30">
-            <button
-              onClick={() =>
-                setMobileTab((prev) => (prev === 'diagram' ? 'content' : 'diagram'))
-              }
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-700 hover:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-500 text-white font-sans text-xs font-semibold shadow-elevated active:scale-95 transition-all ring-1 ring-white/20"
-              data-testid="mobile-toggle-tab"
-              aria-label={mobileTab === 'diagram' ? 'Switch to Notes' : 'Switch to Diagram'}
-            >
-              {mobileTab === 'diagram' ? (
-                <>
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Notes</span>
-                </>
-              ) : (
-                <>
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>Diagram</span>
-                </>
-              )}
-            </button>
-          </div>
+          {/* Floating quick toggle moved into mobile switcher bar to prevent overlapping content */}
         </main>
       </div>
 
