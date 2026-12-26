@@ -3,29 +3,53 @@
 @tailwind utilities;
 
 :root {
-  --bg-main: #F4F1EA;
-  --bg-card: #FCFAF7;
-  --bg-sidebar: #EBE6DC;
-  --border-color: #DCD5C9;
-  --text-primary: #1F2421;
-  --text-secondary: #5C635B;
-  --accent-green: #4E8752;
-  --accent-amber: #D9822B;
-  --accent-red: #D14D41;
-  --accent-blue: #4A90E2;
+  /* Neutral Surfaces */
+  --bg-main: #F6F7F9;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #EEF1F5;
+  --bg-subtle: #E6EBF1;
+  --border-color: #DFE4EC;
+  --border-strong: #C5CDD8;
+
+  /* Ink / Typography */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  /* Brand & Semantic Accents */
+  --accent-primary: #0F766E;
+  --accent-primary-hover: #115E59;
+  --accent-primary-soft: #F0FDFA;
+  --accent-green: #059669;
+  --accent-amber: #D97706;
+  --accent-red: #E11D48;
+  --accent-blue: #0284C7;
+  --focus-ring: rgba(13, 148, 136, 0.45);
 }
 
 .dark {
-  --bg-main: #161513;
-  --bg-card: #22201D;
-  --bg-sidebar: #1A1916;
-  --border-color: #33302B;
-  --text-primary: #ECE8E1;
-  --text-secondary: #8C887E;
-  --accent-green: #6BB372;
-  --accent-amber: #F0A840;
-  --accent-red: #E06C60;
-  --accent-blue: #64B5F6;
+  /* Neutral Surfaces */
+  --bg-main: #0B0E14;
+  --bg-card: #10151F;
+  --bg-sidebar: #0D1119;
+  --bg-subtle: #151B27;
+  --border-color: #1E2636;
+  --border-strong: #2E3A4E;
+
+  /* Ink / Typography */
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  /* Brand & Semantic Accents */
+  --accent-primary: #14B8A6;
+  --accent-primary-hover: #2DD4BF;
+  --accent-primary-soft: rgba(20, 184, 166, 0.12);
+  --accent-green: #34D399;
+  --accent-amber: #FBBF24;
+  --accent-red: #FB7185;
+  --accent-blue: #38BDF8;
+  --focus-ring: rgba(45, 212, 191, 0.5);
 }
 
 /* iOS Safari Safe Area Inset Support */
@@ -55,11 +79,24 @@ body {
   overflow: hidden;
   background-color: var(--bg-main);
   color: var(--text-primary);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* Custom scrollbars */
+/* Crisp accessible focus-visible states */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Refined custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -70,64 +107,80 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-color);
+  background: var(--border-strong);
   border-radius: 9999px;
+  transition: background 0.15s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-secondary);
+  background: var(--text-muted);
 }
 
-/* Code Syntax Highlighting colors */
+/* Hide scrollbars cleanly where explicitly requested */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle selection color */
+::selection {
+  background-color: rgba(13, 148, 136, 0.22);
+  color: inherit;
+}
+
+/* Code Syntax Highlighting colors (fallback utility tokens) */
 .token-keyword {
-  color: #d73a49;
+  color: #0369a1;
   font-weight: 600;
 }
 .dark .token-keyword {
-  color: #ff7b72;
+  color: #38bdf8;
 }
 
 .token-type {
-  color: #005cc5;
+  color: #0f766e;
   font-weight: 600;
 }
 .dark .token-type {
-  color: #79c0ff;
+  color: #2dd4bf;
 }
 
 .token-string {
-  color: #032f62;
+  color: #b45309;
 }
 .dark .token-string {
-  color: #a5d6ff;
+  color: #fcd34d;
 }
 
 .token-comment {
-  color: #6a737d;
+  color: #64748b;
   font-style: italic;
 }
 .dark .token-comment {
-  color: #8b949e;
+  color: #94a3b8;
 }
 
 .token-annotation {
-  color: #b07d0f;
+  color: #7c3aed;
   font-weight: 500;
 }
 .dark .token-annotation {
-  color: #e3b341;
+  color: #c4b5fd;
 }
 
 .token-number {
-  color: #005cc5;
+  color: #be123c;
 }
 .dark .token-number {
-  color: #79c0ff;
+  color: #fda4af;
 }
 
 .token-operator {
-  color: #d73a49;
+  color: #475569;
 }
 .dark .token-operator {
-  color: #ff7b72;
+  color: #94a3b8;
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Search, X, BookOpen, Layers, Sparkles } from 'lucide-react';
+import { Search, X, BookOpen, Layers, Sparkles, CornerDownLeft } from 'lucide-react';
 import { Lesson } from '@/lib/types';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -31,12 +31,13 @@ export function SearchDialog({
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen) {
       setQuery('');
       setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
+      setTimeout(() => inputRef.current?.focus(), 40);
     }
   }, [isOpen]);
 
@@ -44,9 +45,17 @@ export function SearchDialog({
     setSelectedIndex(0);
   }, [query]);
 
+  // Keep keyboard-highlighted result scrolled into view
+  useEffect(() => {
+    if (!isOpen || !listRef.current) return;
+    const activeEl = listRef.current.querySelector<HTMLElement>(
+      `[data-result-index="${selectedIndex}"]`
+    );
+    activeEl?.scrollIntoView({ block: 'nearest' });
+  }, [selectedIndex, isOpen]);
+
   const results = useMemo(() => {
     if (!query.trim()) {
-      // Suggest first 5 lessons
       return lessons.slice(0, 6).map((l) => ({
         category: 'Lessons' as const,
         lessonSlug: l.slug,
@@ -61,7 +70,6 @@ export function SearchDialog({
     const q = query.toLowerCase();
     const scoredList: { item: SearchResult; score: number }[] = [];
 
-    // Search lessons
     lessons.forEach((l) => {
       let lessonScore = 0;
       const titleLower = l.title.toLowerCase();
@@ -93,7 +101,6 @@ export function SearchDialog({
         });
       }
 
-      // Search steps & concepts
       l.steps.forEach((s, idx) => {
         let stepScore = 0;
         const stepTitleLower = s.title.toLowerCase();
@@ -115,7 +122,6 @@ export function SearchDialog({
         if (stepContentLower.includes(q)) stepScore += 10;
 
         if (stepScore > 0) {
-          // Semantically distinguish Concepts vs Steps
           const isConcept =
             s.type === 'concept' ||
             (stepKeyIdeaLower.includes(q) && !stepTitleLower.includes(q));
@@ -136,14 +142,12 @@ export function SearchDialog({
       });
     });
 
-    // Sort descending by relevance score
     return scoredList
       .sort((a, b) => b.score - a.score)
       .map((entry) => entry.item)
       .slice(0, 15);
   }, [query, lessons]);
 
-  // Handle keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
@@ -175,16 +179,28 @@ export function SearchDialog({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-charcoal-950/60 backdrop-blur-sm">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.15 }}
+          onClick={onClose}
+          className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-charcoal-950/60 backdrop-blur-[3px]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search lessons and concepts"
+        >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -10 }}
+            initial={{ opacity: 0, scale: 0.96, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -10 }}
-            className="w-full max-w-2xl bg-cream-100 dark:bg-charcoal-800 rounded-2xl shadow-2xl border border-cream-300 dark:border-charcoal-700 overflow-hidden flex flex-col max-h-[75vh]"
+            exit={{ opacity: 0, scale: 0.96, y: -8 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl bg-cream-50 dark:bg-charcoal-900 rounded-2xl shadow-elevated border border-cream-300 dark:border-charcoal-700 overflow-hidden flex flex-col max-h-[74vh]"
           >
             {/* Header / Input */}
-            <div className="flex items-center px-4 py-3.5 border-b border-cream-300 dark:border-charcoal-700 gap-3">
-              <Search className="w-5 h-5 text-charcoal-500 dark:text-cream-400" />
+            <div className="flex items-center px-4 py-3.5 border-b border-cream-300 dark:border-charcoal-700 gap-3 bg-cream-50 dark:bg-charcoal-900">
+              <Search className="w-4 h-4 text-brand-600 dark:text-brand-400 flex-shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -193,83 +209,127 @@ export function SearchDialog({
                   setQuery(e.target.value);
                   setSelectedIndex(0);
                 }}
-                placeholder="Search Java concepts, topics, steps (e.g. CompletableFuture, G1 GC, Virtual Threads)..."
-                className="flex-1 bg-transparent border-none outline-none text-base sm:text-sm text-charcoal-900 dark:text-cream-100 placeholder:text-charcoal-400 dark:placeholder:text-cream-500"
+                placeholder="Search lessons, JVM concepts, steps (e.g. Virtual Threads, G1 GC)…"
+                className="flex-1 bg-transparent border-none outline-none focus-visible:outline-none text-[15px] sm:text-sm text-charcoal-900 dark:text-cream-50 placeholder:text-charcoal-400 dark:placeholder:text-cream-500"
               />
+              {query && (
+                <button
+                  onClick={() => {
+                    setQuery('');
+                    inputRef.current?.focus();
+                  }}
+                  className="text-[11px] font-sans font-medium text-charcoal-400 hover:text-charcoal-700 dark:hover:text-cream-200 px-1.5 py-0.5 rounded transition-colors"
+                >
+                  Clear
+                </button>
+              )}
               <button
                 onClick={onClose}
-                className="p-1 rounded-md text-charcoal-500 hover:bg-cream-200 dark:hover:bg-charcoal-700"
+                aria-label="Close search"
+                className="p-1.5 rounded-lg text-charcoal-400 hover:text-charcoal-700 dark:hover:text-cream-100 hover:bg-cream-200 dark:hover:bg-charcoal-800 active:scale-95 transition-all"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
+            {/* Section label */}
+            <div className="px-4 pt-2.5 pb-1 text-[10.5px] font-sans font-bold uppercase tracking-wider text-charcoal-400 dark:text-cream-500">
+              {query.trim() ? `${results.length} matching results` : 'Suggested lessons'}
+            </div>
+
             {/* Results list */}
-            <div className="overflow-y-auto p-2 space-y-1">
+            <div ref={listRef} className="overflow-y-auto px-2 pb-2 space-y-0.5">
               {results.length === 0 ? (
-                <div className="py-12 text-center text-sm text-charcoal-500 dark:text-cream-400">
-                  No matching lessons or concepts found for "{query}".
+                <div className="py-12 text-center space-y-1">
+                  <p className="text-sm font-medium text-charcoal-700 dark:text-cream-200">
+                    No results found for &ldquo;{query}&rdquo;
+                  </p>
+                  <p className="text-xs text-charcoal-400 dark:text-cream-500">
+                    Try searching for a concept like <span className="font-mono">Stream</span>, <span className="font-mono">Heap</span>, or <span className="font-mono">OAuth</span>.
+                  </p>
                 </div>
               ) : (
                 results.map((res, index) => {
                   const isSelected = index === selectedIndex;
                   return (
-                    <div
+                    <button
+                      type="button"
                       key={`${res.lessonSlug}-${res.stepIndex}-${index}`}
+                      data-result-index={index}
                       onClick={() => {
                         onNavigate(res.lessonSlug, res.stepIndex);
                         onClose();
                       }}
                       onMouseEnter={() => setSelectedIndex(index)}
                       data-testid="search-result-item"
-                      className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-colors ${
+                      className={`w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-all ${
                         isSelected
-                          ? 'bg-cream-200/90 dark:bg-charcoal-700 text-charcoal-900 dark:text-cream-100'
-                          : 'text-charcoal-700 dark:text-cream-300 hover:bg-cream-200/50 dark:hover:bg-charcoal-700/50'
+                          ? 'bg-brand-50 dark:bg-brand-950/50 text-charcoal-900 dark:text-cream-50 ring-1 ring-inset ring-brand-200 dark:ring-brand-800/70'
+                          : 'text-charcoal-700 dark:text-cream-300 hover:bg-cream-200/60 dark:hover:bg-charcoal-800/70'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="p-2 rounded-lg bg-cream-300/60 dark:bg-charcoal-600/50 text-charcoal-700 dark:text-cream-200 flex-shrink-0">
+                        <div
+                          className={`p-2 rounded-lg flex-shrink-0 transition-colors ${
+                            isSelected
+                              ? 'bg-brand-700 dark:bg-brand-600 text-white'
+                              : 'bg-cream-200 dark:bg-charcoal-800 text-charcoal-500 dark:text-cream-400'
+                          }`}
+                        >
                           {res.category === 'Lessons' && <BookOpen className="w-4 h-4" />}
                           {res.category === 'Steps' && <Layers className="w-4 h-4" />}
                           {res.category === 'Concepts' && <Sparkles className="w-4 h-4" />}
                         </div>
                         <div className="truncate">
-                          <div className="font-semibold text-sm truncate flex items-center gap-2">
-                            <span>{res.title}</span>
+                          <div className="font-semibold text-[13.5px] truncate text-charcoal-900 dark:text-cream-50">
+                            {res.title}
                           </div>
                           {res.subtitle && (
-                            <div className="text-xs text-charcoal-500 dark:text-cream-400 truncate">
+                            <div className="text-xs text-charcoal-500 dark:text-cream-500 truncate mt-0.5">
                               {res.subtitle}
                             </div>
                           )}
                         </div>
                       </div>
 
-                      {res.tag && (
-                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-cream-300/50 dark:bg-charcoal-600/50 text-charcoal-600 dark:text-cream-300 flex-shrink-0 ml-3 capitalize">
-                          {res.tag}
-                        </span>
-                      )}
-                    </div>
+                      <div className="flex items-center gap-2 flex-shrink-0 ml-3">
+                        {res.tag && (
+                          <span className="text-[10.5px] font-sans font-semibold px-2 py-0.5 rounded-full bg-cream-200 dark:bg-charcoal-800 text-charcoal-600 dark:text-cream-300 border border-cream-300/70 dark:border-charcoal-700 capitalize">
+                            {res.tag}
+                          </span>
+                        )}
+                        {isSelected && (
+                          <CornerDownLeft className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
+                        )}
+                      </div>
+                    </button>
                   );
                 })
               )}
             </div>
 
             {/* Footer keyboard hints */}
-            <div className="px-4 py-2.5 bg-cream-200/50 dark:bg-charcoal-900/60 border-t border-cream-300 dark:border-charcoal-700 text-[11px] font-mono text-charcoal-500 dark:text-cream-400 flex items-center justify-between">
+            <div className="px-4 py-2.5 bg-cream-100 dark:bg-charcoal-950/60 border-t border-cream-300 dark:border-charcoal-700 text-[11px] font-sans text-charcoal-500 dark:text-cream-500 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span>↑↓ to navigate</span>
-                <span>↵ to select</span>
-                <span>ESC to close</span>
+                <span className="flex items-center gap-1">
+                  <kbd className="px-1.5 py-0.5 rounded font-mono text-[10px] bg-cream-200 dark:bg-charcoal-800 border border-cream-300 dark:border-charcoal-700">↑↓</kbd>
+                  navigate
+                </span>
+                <span className="flex items-center gap-1">
+                  <kbd className="px-1.5 py-0.5 rounded font-mono text-[10px] bg-cream-200 dark:bg-charcoal-800 border border-cream-300 dark:border-charcoal-700">↵</kbd>
+                  select
+                </span>
+                <span className="flex items-center gap-1">
+                  <kbd className="px-1.5 py-0.5 rounded font-mono text-[10px] bg-cream-200 dark:bg-charcoal-800 border border-cream-300 dark:border-charcoal-700">esc</kbd>
+                  close
+                </span>
               </div>
-              <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
+              <span className="text-brand-700 dark:text-brand-400 font-semibold">
                 Java Handbook
               </span>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );
