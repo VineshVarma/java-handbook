@@ -922,7 +922,7 @@ function SafepointsTtspStage({
         cx={700}
         cy={250}
         label="Strip Mining C2"
-        sublabel="UseCountedLoopSafepoints"
+        sublabel="CountedLoopSafepoint"
         topColor="#26A69A"
         badge="Sub-Millisecond TTSP"
         badgeColor="#26A69A"
