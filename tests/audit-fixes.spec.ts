@@ -214,7 +214,7 @@ async function getTelemetryGeometry(page: Page): Promise<TelemetryGeometry> {
       }
     }
 
-    const svg = pane.querySelector('svg');
+    const svg = pane.querySelector('svg[role="img"]') || pane.querySelector('svg');
     const svgTop = svg ? svg.getBoundingClientRect().top : Number.POSITIVE_INFINITY;
 
     // Locate the 4-card telemetry grid above the SVG stage
@@ -1156,7 +1156,7 @@ test.describe('Tier 1: Audit Fix Feature Coverage (AF1 - AF12)', () => {
         const telemetryCheck = await page.evaluate(() => {
           const pane = document.getElementById('diagram-pane');
           if (!pane) return { cardCount: 0, failures: [] };
-          const svg = pane.querySelector('svg');
+          const svg = pane.querySelector('svg[role="img"]') || pane.querySelector('svg');
           const svgTop = svg ? svg.getBoundingClientRect().top : Number.POSITIVE_INFINITY;
           const grids = Array.from(pane.querySelectorAll('div')).filter((div) => {
             const r = div.getBoundingClientRect();

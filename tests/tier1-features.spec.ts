@@ -158,7 +158,7 @@ test.describe('Tier 1: Feature Coverage (F1 - F7)', () => {
 
     // Verify step timeline highlights step 2
     const step2Pill = page.locator('button[title*="javac Compiles"]');
-    await expect(step2Pill).toHaveClass(/bg-emerald-600/);
+    await expect(step2Pill).toHaveClass(/bg-brand-700/);
   });
 
   test('F2.2: Clicking Back button decrements step index and Back button is disabled on Step 1', async ({ page }) => {
@@ -398,7 +398,7 @@ test.describe('Tier 1: Feature Coverage (F1 - F7)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await expect(searchInput).toBeVisible();
 
     const items = page.getByTestId('search-result-item');
@@ -409,7 +409,7 @@ test.describe('Tier 1: Feature Coverage (F1 - F7)', () => {
     await page.goto('/lessons/how-java-runs');
 
     await page.keyboard.press('Control+k');
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await expect(searchInput).toBeVisible();
 
     await page.keyboard.press('Escape');
@@ -422,7 +422,7 @@ test.describe('Tier 1: Feature Coverage (F1 - F7)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await searchInput.fill('Virtual Threads');
 
     const firstResult = page.getByTestId('search-result-item').first();
@@ -436,7 +436,7 @@ test.describe('Tier 1: Feature Coverage (F1 - F7)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await searchInput.fill('Spring');
 
     await page.keyboard.press('ArrowDown');
@@ -453,11 +453,11 @@ test.describe('Tier 1: Feature Coverage (F1 - F7)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await searchInput.fill('xyz123nonexistent');
 
     await expect(
-      page.getByText('No matching lessons or concepts found for "xyz123nonexistent".')
+      page.getByText(/No results found for .*xyz123nonexistent/i)
     ).toBeVisible();
   });
 
@@ -609,7 +609,7 @@ test.describe('Tier 1: Feature Coverage (F1 - F7)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await expect(searchInput).toBeVisible();
 
     const fontSize = await searchInput.evaluate((el) => {
