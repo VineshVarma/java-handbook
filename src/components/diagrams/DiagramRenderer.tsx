@@ -570,7 +570,7 @@ function ZgcVsG1Stage({
         cx={400}
         cy={200}
         label="ZGC Colored Pointers"
-        sublabel="Bits 42-45: Marked0, Remapped"
+        sublabel="Bits 42-45: Color Tags"
         topColor="#4A90E2"
         badge="44-Bit Virtual Address"
         badgeColor="#4A90E2"
@@ -671,7 +671,7 @@ function VirtualThreadsLoomStage({
         cx={180}
         cy={200}
         label={isWall ? '1:1 OS Threads' : '1,000,000 V-Threads'}
-        sublabel={isWall ? '1MB Stack per Thread' : '~few hundred bytes on Heap'}
+        sublabel={isWall ? '1MB Stack per Thread' : 'Bytes on Heap'}
         topColor={isWall ? '#D9822B' : '#4E8752'}
         badge={isWall ? 'Resource Exhaustion' : 'Lightweight Heap'}
         badgeColor={isWall ? '#D9822B' : '#4E8752'}
