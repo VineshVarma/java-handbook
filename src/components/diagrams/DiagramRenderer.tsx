@@ -814,7 +814,7 @@ function FalseSharingJmmStage({
         cx={320}
         cy={310}
         label="MESI State: Invalid"
-        sublabel="Bus SNOOP Invalidate Signal"
+        sublabel="Bus SNOOP Invalidate"
         topColor="#D9822B"
         badge="Flush Pipeline"
         badgeColor="#D9822B"
@@ -825,7 +825,7 @@ function FalseSharingJmmStage({
         cx={580}
         cy={310}
         label="@Contended Pad"
-        sublabel="JVM inserts 128 empty bytes"
+        sublabel="128-byte padding"
         topColor="#AB47BC"
         badge="Separate Cache Lines"
         badgeColor="#AB47BC"
