@@ -2051,7 +2051,10 @@ function StageContainer({
                 : 'border-stage-border'
             }`}
           >
-            <span className="text-[9.5px] font-mono font-semibold tracking-wider text-slate-400 uppercase truncate">
+            <span
+              className="text-[9.5px] font-mono font-semibold tracking-wider text-slate-400 uppercase truncate"
+              title={t.label}
+            >
               {t.label}
             </span>
             <span
@@ -2064,6 +2067,7 @@ function StageContainer({
                   ? 'text-purple-300'
                   : 'text-slate-100'
               }`}
+              title={t.value}
             >
               {t.value}
             </span>

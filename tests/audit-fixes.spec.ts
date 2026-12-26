@@ -299,7 +299,7 @@ interface SvgAuditReport {
 
 async function auditDiagramSvg(page: Page, is2DMode: boolean): Promise<SvgAuditReport> {
   return page.evaluate((check2DCards) => {
-    const svg = document.querySelector('#diagram-pane svg');
+    const svg = document.querySelector('#diagram-pane svg[role="img"]') || document.querySelector('#diagram-pane svg');
     if (!svg) {
       return {
         textCount: 0,

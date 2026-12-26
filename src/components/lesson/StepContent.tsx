@@ -462,7 +462,7 @@ export function StepContent({
                         : 'text-rose-700 dark:text-rose-400'
                     }
                   >
-                    {selectedQuizOption === step.microCheck.answerIndex ? '✓ Correct! ' : '✗ Not quite. '}
+                    {selectedQuizOption === step.microCheck.answerIndex ? '✓ Correct! ' : '✗ Incorrect. '}
                   </strong>
                   {step.microCheck.explanation}
                 </div>
