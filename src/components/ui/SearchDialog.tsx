@@ -196,7 +196,7 @@ export function SearchDialog({
             exit={{ opacity: 0, scale: 0.96, y: -8 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-cream-50 dark:bg-charcoal-900 rounded-2xl shadow-elevated border border-cream-300 dark:border-charcoal-700 overflow-hidden flex flex-col max-h-[74vh]"
+            className="w-full max-w-2xl bg-cream-50 dark:bg-charcoal-900 rounded-2xl shadow-elevated border border-cream-300 dark:border-charcoal-700 overflow-hidden flex flex-col max-h-[75vh]"
           >
             {/* Header / Input */}
             <div className="flex items-center px-4 py-3.5 border-b border-cream-300 dark:border-charcoal-700 gap-3 bg-cream-50 dark:bg-charcoal-900">
@@ -210,7 +210,7 @@ export function SearchDialog({
                   setSelectedIndex(0);
                 }}
                 placeholder="Search lessons, JVM concepts, steps (e.g. Virtual Threads, G1 GC)…"
-                className="flex-1 bg-transparent border-none outline-none focus-visible:outline-none text-[15px] sm:text-sm text-charcoal-900 dark:text-cream-50 placeholder:text-charcoal-400 dark:placeholder:text-cream-500"
+                className="flex-1 bg-transparent border-none outline-none focus-visible:outline-none text-base sm:text-sm text-charcoal-900 dark:text-cream-50 placeholder:text-charcoal-400 dark:placeholder:text-cream-500"
               />
               {query && (
                 <button

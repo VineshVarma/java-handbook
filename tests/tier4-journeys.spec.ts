@@ -97,7 +97,7 @@ test.describe('Tier 4: Real-World Learner Journeys (S1 - S6)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await searchInput.fill('ZGC');
 
     const zgcResult = page.getByTestId('search-result-item').first();
@@ -199,7 +199,7 @@ test.describe('Tier 4: Real-World Learner Journeys (S1 - S6)', () => {
     await expect(sidebar).toHaveClass(/translate-x-0/);
 
     // Close drawer via backdrop click (force: true bypasses pointer-events interception)
-    await page.locator('div.fixed.inset-0.z-40').click({ force: true });
+    await page.locator('div.fixed.inset-0.z-\\[42\\]').click({ force: true });
     await expect(sidebar).toHaveClass(/-translate-x-full/);
 
     // 2. Toggle views using floating mobile peek button
@@ -238,7 +238,7 @@ test.describe('Tier 4: Real-World Learner Journeys (S1 - S6)', () => {
 
     // 1. Search via Cmd+K / Ctrl+K
     await page.keyboard.press('Control+k');
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await expect(searchInput).toBeVisible();
 
     // 2. Type query and navigate results via ArrowDown + Enter

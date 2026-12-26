@@ -40,7 +40,7 @@ test.describe('Tier 3: Cross-Feature Combinations (P1 - P10)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await searchInput.fill('Project Loom Internals');
 
     const resultItem = page.getByTestId('search-result-item').filter({ hasText: /Project Loom Internals/i }).first();
@@ -180,7 +180,7 @@ test.describe('Tier 3: Cross-Feature Combinations (P1 - P10)', () => {
     // Open search modal via keyboard shortcut
     await page.keyboard.press('Control+k');
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await expect(searchInput).toBeVisible();
 
     // Select result
@@ -279,7 +279,7 @@ test.describe('Tier 3: Cross-Feature Combinations (P1 - P10)', () => {
     const searchBtn = page.getByTestId('search-button');
     await searchBtn.click();
 
-    const searchInput = page.getByPlaceholder(/search java concepts/i);
+    const searchInput = page.getByPlaceholder(/search lessons, jvm concepts/i);
     await searchInput.fill('Garbage Collection');
 
     await page.keyboard.press('ArrowDown');
