@@ -513,8 +513,8 @@ test.describe('Tier 2: Boundary & Corner Cases (B1 - B7)', () => {
     const items = page.getByTestId('search-result-item');
     await expect(items).toHaveCount(6);
 
-    // ArrowDown 6 times reaches last item, 7th wraps back to top
-    for (let i = 0; i < 7; i++) {
+    // ArrowDown 5 times reaches last item (index 5), 6th wraps back to top (index 0)
+    for (let i = 0; i < 6; i++) {
       await page.keyboard.press('ArrowDown');
     }
 
