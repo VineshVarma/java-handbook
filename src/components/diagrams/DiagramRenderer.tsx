@@ -890,7 +890,7 @@ function SafepointsTtspStage({
         cx={240}
         cy={200}
         label="Safepoint Polling Page"
-        sublabel="mprotect => Unreadable (Trap)"
+        sublabel="mprotect Trap"
         topColor="#4A90E2"
         badge="Global Trap"
         badgeColor="#4A90E2"
@@ -922,7 +922,7 @@ function SafepointsTtspStage({
         cx={700}
         cy={250}
         label="Strip Mining C2"
-        sublabel="-XX:+UseCountedLoopSafepoints"
+        sublabel="UseCountedLoopSafepoints"
         topColor="#26A69A"
         badge="Sub-Millisecond TTSP"
         badgeColor="#26A69A"
