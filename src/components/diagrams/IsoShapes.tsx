@@ -458,7 +458,7 @@ export function IsoPedestal({
 
       {/* Platform Pill Label */}
       {label && (
-        <g transform={`translate(${cx}, ${cy + d + h + 16})`}>
+        <g transform={`translate(${cx}, ${Math.min(478, cy + d + h + 16)})`}>
           <rect
             x={-pedW / 2}
             y="-11"
