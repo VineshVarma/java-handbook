@@ -1483,6 +1483,8 @@ test.describe('Tier 2: Audit Fix Boundary & Corner Cases (AB1 - AB4)', () => {
       const tracker = attachErrorTracker(page, { allowHttp404: route.is404 });
       await page.setViewportSize(VIEWPORTS.mobile);
       await page.goto(route.path);
+      await page.evaluate(() => localStorage.removeItem('theme'));
+      await page.reload();
 
       const themeToggle = page.getByRole('button', { name: /toggle theme/i });
       await expect(themeToggle).toBeVisible();
